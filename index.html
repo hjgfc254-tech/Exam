@@ -1,966 +1,528 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-cv="X">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; frame-src 'none'; object-src 'none';">
-    <title></title>
-    
-    <style>
-        :root {
-            --k0: "i"; --k1: "s"; --k2: "m"; --k3: "a"; --k4: "i";
-            --k5: "l"; --k6: "e"; --k7: "m"; --k8: "a"; --k9: "d";
-        }
-        
-        body::after { content: "." "h" "t" "m" "l"; display: none; }
-        body::before { content: "i" "s" "m" "a" "i" "l" "e" "m" "a" "d"; display: none; }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            background: #000;
-            font-family: system-ui, -apple-system, Roboto, 'Segoe UI', sans-serif;
-            overflow: hidden;
-            width: 100vw;
-            height: 100vh;
-            height: 100dvh;
-        }
-        
-        #_s {
-            position: fixed;
-            inset: 0;
-            background: #080808;
-            z-index: 2147483647;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            opacity: 1;
-            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        #_s ._h {
-            color: #fff;
-            font-size: clamp(26px, 5vw, 34px);
-            font-weight: 700;
-            margin-bottom: 50px;
-            letter-spacing: 1.5px;
-            text-shadow: 0 0 40px rgba(255,255,255,0.15);
-            direction: ltr;
-            text-align: center;
-        }
-        
-        #_s ._m {
-            color: #00ff88;
-            font-size: clamp(13px, 3.5vw, 16px);
-            margin-bottom: 35px;
-            text-align: center;
-            opacity: 0.9;
-            transition: all 0.3s;
-        }
-        
-        #_s ._pw {
-            width: min(220px, 65vw);
-            height: 3px;
-            background: #111;
-            border-radius: 3px;
-            overflow: hidden;
-            position: relative;
-        }
-        
-        #_s ._pf {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #00ff88, #00e676, #00c853);
-            border-radius: 3px;
-            transition: width 0.1s linear;
-            will-change: width;
-        }
-        
-        #_s ._pw::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(0,255,136,0.1), transparent);
-            animation: _sh 2s infinite;
-        }
-        
-        @keyframes _sh {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار أساسيات الكيمياء | مستر إسماعيل عماد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#132420;
+    --pine:#0E3D3A;
+    --pine-deep:#0A2E2B;
+    --paper:#F1F5F3;
+    --card:#FFFFFF;
+    --amber:#E3A23C;
+    --amber-deep:#C6842A;
+    --good:#2F9E64;
+    --good-bg:#E6F6EC;
+    --bad:#D6484A;
+    --bad-bg:#FCEAEA;
+    --line:#DCE5E1;
+    --muted:#5B6B66;
+    --shadow: 0 18px 40px -18px rgba(10,46,43,.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Tajawal', sans-serif;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(14,61,58,.06) 0, transparent 40%),
+      radial-gradient(circle at 92% 88%, rgba(227,162,60,.10) 0, transparent 42%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 16px 90px;
+  }
+  .wrap{ width:100%; max-width:760px; }
+
+  /* ---------- top identity bar ---------- */
+  .brand{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px;
+    margin-bottom:22px;
+    padding:12px 18px;
+    background:var(--pine);
+    color:#fff;
+    border-radius:16px;
+    box-shadow: var(--shadow);
+  }
+  .brand-name{ font-weight:800; font-size:15px; letter-spacing:.2px;}
+  .brand-sub{ font-size:12px; opacity:.75; margin-top:1px; font-weight:500;}
+  .brand-phone{
+    display:flex; align-items:center; gap:6px;
+    font-weight:700; font-size:14px;
+    background:rgba(255,255,255,.12);
+    padding:7px 12px; border-radius:999px;
+    white-space:nowrap;
+  }
+  .brand-phone svg{ width:15px; height:15px; }
+
+  /* ---------- card shell ---------- */
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+
+  /* ---------- START SCREEN ---------- */
+  .start{ padding:38px 32px 32px; text-align:center; }
+  .hero-number{
+    font-size:86px; font-weight:900; color:var(--pine);
+    line-height:1; letter-spacing:-2px;
+  }
+  .hero-label{
+    font-size:15px; font-weight:700; color:var(--amber-deep);
+    margin-top:4px; letter-spacing:.3px;
+  }
+  .start h1{
+    font-size:23px; margin:18px 0 8px; font-weight:800; color:var(--ink);
+  }
+  .start p.desc{
+    color:var(--muted); font-size:14.5px; line-height:1.9; margin:0 auto 22px;
+    max-width:520px;
+  }
+  .rules{
+    text-align:right;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:24px;
+    font-size:13.5px;
+    color:#2b3a36;
+    line-height:2.1;
+  }
+  .rules b{color:var(--pine);}
+  .rules .dot{
+    display:inline-block; width:6px; height:6px; border-radius:50%;
+    background:var(--amber); margin-left:8px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:none; cursor:pointer;
+    font-family:'Tajawal',sans-serif;
+    font-weight:800; font-size:16px;
+    padding:15px 34px;
+    border-radius:14px;
+    background:var(--pine);
+    color:#fff;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    box-shadow:0 12px 24px -10px rgba(14,61,58,.55);
+  }
+  .btn:hover{ transform:translateY(-2px); background:var(--pine-deep); }
+  .btn:active{ transform:translateY(0); }
+  .btn.secondary{
+    background:transparent; color:var(--pine); border:2px solid var(--pine);
+    box-shadow:none; padding:13px 30px;
+  }
+  .btn.secondary:hover{ background:var(--pine); color:#fff; }
+  .btn.amber{ background:var(--amber); box-shadow:0 12px 24px -10px rgba(198,132,42,.6); }
+  .btn.amber:hover{ background:var(--amber-deep); }
+  .btn:disabled{ opacity:.4; cursor:not-allowed; transform:none; }
+
+  /* ---------- QUIZ SCREEN ---------- */
+  .quiz-head{
+    padding:18px 26px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .progress-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13px; font-weight:700; color:var(--muted); margin-bottom:10px;
+  }
+  .progress-row .qnum b{ color:var(--pine); font-size:15px; }
+  .level-tag{
+    font-size:11.5px; font-weight:800; padding:4px 11px; border-radius:999px;
+  }
+  .level-easy{ background:#E6F6EC; color:#1E8A52; }
+  .level-medium{ background:#FDF1DD; color:#B7791F; }
+  .level-hard{ background:#FBE7E8; color:#B93B3D; }
+  .progress-bar{
+    height:7px; border-radius:999px; background:var(--line); overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; background:linear-gradient(90deg,var(--amber),var(--pine));
+    border-radius:999px; transition:width .35s ease;
+  }
+  .quiz-body{ padding:26px; }
+  .q-text{
+    font-size:17.5px; font-weight:700; line-height:1.85; color:var(--ink);
+    margin-bottom:20px;
+  }
+  .options{ display:flex; flex-direction:column; gap:11px; }
+  .opt{
+    display:flex; align-items:center; gap:12px;
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:13px 16px;
+    cursor:pointer;
+    font-size:15px; font-weight:500;
+    transition:border-color .15s ease, background .15s ease;
+    background:#fff;
+  }
+  .opt:hover{ border-color:var(--amber); background:#FFFBF3; }
+  .opt.selected{ border-color:var(--pine); background:#EAF3F1; font-weight:700; }
+  .opt .bullet{
+    flex:0 0 26px; height:26px; border-radius:50%;
+    border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12.5px; font-weight:800; color:var(--muted);
+  }
+  .opt.selected .bullet{ background:var(--pine); border-color:var(--pine); color:#fff; }
+
+  .quiz-foot{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 26px 24px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- RESULT SCREEN ---------- */
+  .result{ padding:36px 30px 30px; text-align:center; }
+  .score-ring{
+    width:168px; height:168px; margin:0 auto 18px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:conic-gradient(var(--pine) calc(var(--pct)*1%), var(--line) 0);
+    position:relative;
+  }
+  .score-ring::before{
+    content:""; position:absolute; inset:11px; background:#fff; border-radius:50%;
+  }
+  .score-inner{ position:relative; z-index:1; }
+  .score-inner .big{ font-size:34px; font-weight:900; color:var(--pine); display:block; }
+  .score-inner .small{ font-size:12.5px; color:var(--muted); font-weight:700; }
+  .grade-msg{ font-size:19px; font-weight:800; margin:6px 0 4px; }
+  .grade-sub{ color:var(--muted); font-size:14px; margin-bottom:22px; }
+  .stat-row{
+    display:flex; gap:10px; justify-content:center; margin-bottom:26px; flex-wrap:wrap;
+  }
+  .stat{
+    background:var(--paper); border:1px solid var(--line); border-radius:13px;
+    padding:12px 18px; min-width:92px;
+  }
+  .stat .n{ font-size:20px; font-weight:900; display:block; }
+  .stat .l{ font-size:11.5px; color:var(--muted); font-weight:700; margin-top:2px; }
+  .stat.good .n{ color:var(--good); }
+  .stat.bad .n{ color:var(--bad); }
+  .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:6px;}
+
+  /* ---------- REVIEW LIST ---------- */
+  .review{ padding:6px 26px 30px; display:none; }
+  .review.open{ display:block; }
+  .review-item{
+    border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-top:14px;
+    text-align:right;
+  }
+  .review-item .rq{ font-weight:700; font-size:14.5px; margin-bottom:10px; line-height:1.75; }
+  .review-line{
+    display:flex; align-items:flex-start; gap:8px; font-size:13.5px; padding:7px 10px;
+    border-radius:9px; margin-bottom:6px; line-height:1.7;
+  }
+  .review-line.correct{ background:var(--good-bg); color:#1E7A46; font-weight:700; }
+  .review-line.wrong{ background:var(--bad-bg); color:#A9302F; font-weight:700; }
+  .review-line .tagmini{ font-weight:800; flex:0 0 auto; }
+  .review-note{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+
+  .hidden{ display:none !important; }
+
+  footer.tail{
+    max-width:760px; width:100%; margin-top:18px;
+    text-align:center; color:var(--muted); font-size:12px; line-height:1.8;
+  }
+  footer.tail b{ color:var(--pine); }
+
+  @media (max-width:480px){
+    .hero-number{ font-size:66px; }
+    .start{ padding:30px 20px 26px; }
+    .quiz-body{ padding:20px; }
+    .q-text{ font-size:16px; }
+    .brand-name{ font-size:13.5px; }
+  }
+</style>
 </head>
-<body data-b0="e" data-b1="m" data-b2="a" data-b3="d" data-b4="." data-b5="h" data-b6="t" data-b7="m" data-b8="l">
-    
-    <div id="_s">
-        <div class="_h">ENG ismail emad</div>
-        <div class="_m" id="_m">Initializing...</div>
-        <div class="_pw">
-            <div class="_pf" id="_pf"></div>
-        </div>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div>
+      <div class="brand-name">مستر / اسماعيل عماد</div>
+      <div class="brand-sub">معلم الكيمياء – الصف الثالث الثانوي</div>
     </div>
+    <div class="brand-phone">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1L6.6 10.8z" fill="white"/></svg>
+      <span>01122104596</span>
+    </div>
+  </div>
 
-    <noscript>
-        <meta http-equiv="refresh" content="0;url=about:blank">
-    </noscript>
+  <!-- ============ START SCREEN ============ -->
+  <div class="card" id="start-screen">
+    <div class="start">
+      <div class="hero-number">50</div>
+      <div class="hero-label">سؤال اختياري متدرّج الصعوبة</div>
+      <h1>اختبار أساسيات الكيمياء</h1>
+      <p class="desc">
+        اختبار إلكتروني شامل على محتوى مذكرة "أساسيات الكيمياء" — من تركيب الذرة
+        وحتى التوزيع الإلكتروني وأنواع التفاعلات. الأسئلة مرتبة من السهل إلى الصعب،
+        وهتاخد نتيجتك وتصحيح كامل فور ما تخلص.
+      </p>
+      <div class="rules">
+        <div><span class="dot"></span> الاختبار <b>50 سؤال</b> اختيار من متعدد، إجابة واحدة صحيحة لكل سؤال.</div>
+        <div><span class="dot"></span> الأسئلة متدرجة: <b>سهل ← متوسط ← صعب</b>.</div>
+        <div><span class="dot"></span> تقدر ترجع للسؤال اللي فات قبل ما تسلّم.</div>
+        <div><span class="dot"></span> بعد التسليم هتظهر النتيجة والتصحيح التفصيلي لكل سؤال فورًا.</div>
+      </div>
+      <button class="btn" id="start-btn">ابدأ الاختبار</button>
+    </div>
+  </div>
 
-    <script>
-        /**
-         * ╔══════════════════════════════════════════════════════════════╗
-         * ║  ALL MOBILE DEVICES WELCOME - Desktop NUKED              ║
-         * ║  iPhone ✅  Android ✅  iPad ✅  Tablet ✅               ║
-         * ║  Windows/Mac/Linux Desktop ❌                            ║
-         * ║  Zero user impact. Maximum obfuscation.                 ║
-         * ╚══════════════════════════════════════════════════════════════╝
-         */
-        
-        (() => {
-            // ═══════════════════════════════════════════
-            // UI REFERENCES
-            // ═══════════════════════════════════════════
-            const $ = (id) => document.getElementById(id);
-            const screen = $('_s');
-            const msgEl = $('_m');
-            const bar = $('_pf');
-            
-            // ═══════════════════════════════════════════
-            // INSTANT ANIMATION
-            // ═══════════════════════════════════════════
-            const ANIM_START = performance.now();
-            const ANIM_DURATION = 2100;
-            
-            (function anim() {
-                const elapsed = performance.now() - ANIM_START;
-                const base = (elapsed / ANIM_DURATION) * 100;
-                const wave = Math.sin(elapsed / 200) * 3;
-                const jitter = (Math.random() - 0.5) * 4;
-                bar.style.width = Math.min(99, base + wave + jitter) + '%';
-                if (elapsed < ANIM_DURATION) requestAnimationFrame(anim);
-            })();
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div class="card hidden" id="quiz-screen">
+    <div class="quiz-head">
+      <div class="progress-row">
+        <div class="qnum">السؤال <b id="q-current">1</b> / 50</div>
+        <div class="level-tag" id="level-tag">سهل</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="quiz-body">
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="quiz-foot">
+      <button class="btn secondary" id="prev-btn">السابق</button>
+      <button class="btn" id="next-btn" disabled>التالي</button>
+    </div>
+  </div>
 
-            // ═══════════════════════════════════════════
-            // MULTI-LAYER MOBILE DETECTION
-            // Balanced for ALL mobile devices
-            // ═══════════════════════════════════════════
-            const DETECT = {
-                // Results cache
-                _results: null,
-                
-                // Layer 1: Touch capability (most reliable)
-                l1_touch() {
-                    return (
-                        'ontouchstart' in window ||
-                        (navigator.maxTouchPoints || 0) > 0 ||
-                        (navigator.msMaxTouchPoints || 0) > 0
-                    );
-                },
-                
-                // Layer 2: User agent (broad coverage)
-                l2_ua() {
-                    const ua = navigator.userAgent || '';
-                    const mobilePatterns = [
-                        /Mobi/i, /Android/i, /iPhone/i, /iPad/i, /iPod/i,
-                        /webOS/i, /BlackBerry/i, /Windows Phone/i,
-                        /Opera Mini/i, /IEMobile/i, /Mobile/i,
-                        /SamsungBrowser/i, /CriOS/i, /FxiOS/i,
-                        /Silk/i, /PlayBook/i, /BB10/i, /Tizen/i
-                    ];
-                    return mobilePatterns.some(p => p.test(ua));
-                },
-                
-                // Layer 3: Screen dimensions
-                l3_screen() {
-                    const w = window.innerWidth || screen.width || 0;
-                    const h = window.innerHeight || screen.height || 0;
-                    const ratio = w / h;
-                    
-                    // Mobile devices have portrait ratios or small widths
-                    return (
-                        ratio < 1.4 || // Portrait orientation typical
-                        w < 1025 ||    // iPad width
-                        h > w * 1.5    // Tall screen
-                    );
-                },
-                
-                // Layer 4: Hardware constraints
-                l4_hardware() {
-                    const mem = navigator.deviceMemory || 0;
-                    const cores = navigator.hardwareConcurrency || 0;
-                    
-                    // Mobile devices have limited memory/cores
-                    // But NOT exclusive - some desktops also match
-                    return (
-                        (mem > 0 && mem <= 8) ||
-                        (cores > 0 && cores <= 8)
-                    );
-                },
-                
-                // Layer 5: WebGL GPU fingerprint
-                l5_gpu() {
-                    try {
-                        const canvas = document.createElement('canvas');
-                        const gl = canvas.getContext('webgl') || 
-                                  canvas.getContext('experimental-webgl');
-                        if (!gl) return null; // Can't determine
-                        
-                        const ext = gl.getExtension('WEBGL_debug_renderer_info');
-                        if (!ext) return null;
-                        
-                        const renderer = gl.getParameter(
-                            ext.UNMASKED_RENDERER_WEBGL
-                        ).toLowerCase();
-                        
-                        const mobileGPUs = [
-                            'mali', 'adreno', 'powervr', 'tegra',
-                            'apple', 'vivante', 'imgtec', 'qualcomm',
-                            'broadcom', 'arm', 'nvidia tegra',
-                            'imagination', 'mediatek', 'exynos',
-                            'hisilicon', 'kirin'
-                        ];
-                        
-                        return mobileGPUs.some(gpu => renderer.includes(gpu));
-                    } catch(e) {
-                        return null;
-                    }
-                },
-                
-                // Layer 6: Battery API
-                l6_battery() {
-                    return 'getBattery' in navigator;
-                },
-                
-                // Layer 7: Connection type
-                l7_connection() {
-                    const conn = navigator.connection || 
-                                navigator.mozConnection || 
-                                navigator.webkitConnection;
-                    if (!conn) return null;
-                    
-                    const type = (conn.type || '').toLowerCase();
-                    const eff = (conn.effectiveType || '').toLowerCase();
-                    
-                    const mobileTypes = ['cellular', '2g', '3g', '4g', '5g'];
-                    return mobileTypes.some(t => type.includes(t) || eff.includes(t));
-                },
-                
-                // Layer 8: Sensors
-                l8_sensors() {
-                    return (
-                        'DeviceOrientationEvent' in window ||
-                        'DeviceMotionEvent' in window ||
-                        'ondevicelight' in window ||
-                        'onproximity' in window
-                    );
-                },
-                
-                // Layer 9: Platform
-                l9_platform() {
-                    const platform = (navigator.platform || '').toLowerCase();
-                    const mobilePlatforms = [
-                        'iphone', 'ipad', 'ipod', 'android',
-                        'arm', 'linux arm', 'linux aarch64',
-                        'winphone', 'blackberry'
-                    ];
-                    return mobilePlatforms.some(p => platform.includes(p));
-                },
-                
-                // Layer 10: maxTouchPoints explicit
-                l10_maxtouch() {
-                    return navigator.maxTouchPoints > 0;
-                },
-                
-                // COMPREHENSIVE DETECTION
-                run() {
-                    if (this._results !== null) return this._results;
-                    
-                    const checks = {
-                        touch: this.l1_touch(),
-                        ua: this.l2_ua(),
-                        screen: this.l3_screen(),
-                        hardware: this.l4_hardware(),
-                        gpu: this.l5_gpu(),
-                        battery: this.l6_battery(),
-                        connection: this.l7_connection(),
-                        sensors: this.l8_sensors(),
-                        platform: this.l9_platform(),
-                        maxtouch: this.l10_maxtouch()
-                    };
-                    
-                    // Count definitive positives
-                    let score = 0;
-                    let totalChecked = 0;
-                    
-                    for (const [key, value] of Object.entries(checks)) {
-                        if (value === true) score++;
-                        if (value !== null) totalChecked++;
-                    }
-                    
-                    // Store for session
-                    this._results = {
-                        checks,
-                        score,
-                        totalChecked,
-                        passed: score >= 3 // Need at least 3 positive indicators
-                    };
-                    
-                    // Log detection (silent)
-                    try {
-                        sessionStorage.setItem('_md', JSON.stringify({
-                            s: score,
-                            t: totalChecked,
-                            p: this._results.passed,
-                            ts: Date.now()
-                        }));
-                    } catch(e) {}
-                    
-                    return this._results;
-                },
-                
-                // Quick check - is this definitely a desktop?
-                isDefinitelyDesktop() {
-                    const results = this.run();
-                    
-                    // DEFINITELY desktop indicators
-                    const desktopFlags = [
-                        !results.checks.touch && !results.checks.maxtouch, // No touch
-                        !results.checks.ua,                                // No mobile UA
-                        !results.checks.screen,                            // Desktop ratio
-                        results.checks.gpu === false,                      // Desktop GPU
-                        results.checks.platform === false,                 // Desktop platform
-                    ];
-                    
-                    // 4+ desktop flags = definitely desktop
-                    const desktopScore = desktopFlags.filter(f => f).length;
-                    
-                    return desktopScore >= 4;
-                },
-                
-                // Is this definitely a mobile?
-                isDefinitelyMobile() {
-                    const results = this.run();
-                    
-                    // DEFINITELY mobile indicators
-                    const mobileFlags = [
-                        results.checks.touch && results.checks.maxtouch,  // Has touch
-                        results.checks.ua,                                 // Mobile UA
-                        results.checks.screen,                             // Mobile ratio
-                        results.checks.gpu === true,                       // Mobile GPU
-                        results.checks.platform === true,                  // Mobile platform
-                    ];
-                    
-                    const mobileScore = mobileFlags.filter(f => f).length;
-                    
-                    return mobileScore >= 3;
-                }
-            };
+  <!-- ============ RESULT SCREEN ============ -->
+  <div class="card hidden" id="result-screen">
+    <div class="result">
+      <div class="score-ring" style="--pct:0" id="score-ring">
+        <div class="score-inner">
+          <span class="big" id="score-fraction">0/50</span>
+          <span class="small" id="score-pct">0%</span>
+        </div>
+      </div>
+      <div class="grade-msg" id="grade-msg"></div>
+      <div class="grade-sub" id="grade-sub"></div>
+      <div class="stat-row">
+        <div class="stat good"><span class="n" id="stat-correct">0</span><span class="l">إجابات صحيحة</span></div>
+        <div class="stat bad"><span class="n" id="stat-wrong">0</span><span class="l">إجابات خاطئة</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn amber" id="toggle-review-btn">عرض التصحيح التفصيلي</button>
+        <button class="btn secondary" id="retry-btn">إعادة الاختبار</button>
+      </div>
+    </div>
+    <div class="review" id="review-list"></div>
+  </div>
 
-            // ═══════════════════════════════════════════
-            // ENTROPY ENGINE
-            // ═══════════════════════════════════════════
-            const ENTROPY = ((t, p) => {
-                const seed = (t ^ (p*1000|0) ^ (screen.width*screen.height)) % 9999991;
-                const sid = Math.random().toString(36).slice(2, 18);
-                
-                const token = (i, s) => {
-                    let h = s || seed;
-                    for (let j = 0; j < 7; j++) h = ((h<<5)-h+(i*j)+t) | 0;
-                    return '_' + Math.abs(h).toString(36).padStart(8,'0');
-                };
-                
-                return {
-                    seed, sid, token,
-                    fakeSeeds: Array(50).fill(0).map((_,i) => token(i*777, seed+i)),
-                    fakeSessions: Array(30).fill(0).map(() => Math.random().toString(36).slice(2)),
-                    context: {
-                        w: screen.width, h: screen.height,
-                        mem: navigator.deviceMemory || 4,
-                        cores: navigator.hardwareConcurrency || 4,
-                        tz: new Date().getTimezoneOffset(),
-                        lang: navigator.language || 'en'
-                    }
-                };
-            })(Date.now(), performance.now());
+  <footer class="tail">
+    اختبار أساسيات الكيمياء — إعداد <b>مستر / اسماعيل عماد</b> · للتواصل: <b>01122104596</b>
+  </footer>
+</div>
 
-            // ═══════════════════════════════════════════
-            // FALSE TRAIL GENERATOR
-            // ═══════════════════════════════════════════
-            class FalseTrailGenerator {
-                constructor(e) {
-                    this.e = e;
-                    this.trails = [];
-                    this._generateMassiveTrails();
-                }
-                
-                _generateMassiveTrails() {
-                    const patterns = [
-                        'auth_flow', 'token_validator', 'session_checker',
-                        'device_verifier', 'access_controller', 'security_layer',
-                        'encryption_handler', 'decryption_worker', 'hash_calculator',
-                        'signature_validator', 'certificate_checker', 'key_deriver',
-                        'permission_resolver', 'state_manager', 'cache_controller',
-                        'route_guard', 'middleware_processor', 'pipeline_executor',
-                        'transformer_chain', 'validator_chain', 'observer_notifier',
-                        'event_dispatcher', 'command_handler', 'query_resolver',
-                        'mutation_tracker', 'subscription_manager', 'reducer_combiner'
-                    ];
-                    
-                    patterns.forEach((name, i) => {
-                        this.trails.push({
-                            id: this.e.token(i, this.e.seed),
-                            name: name + '_' + this.e.token(i*13),
-                            steps: Array(Math.floor(Math.random()*8)+3).fill(0)
-                                .map((_,j) => this.e.token(j*31 + i*7)),
-                            active: Math.random() > 0.3,
-                            timestamp: Date.now() - Math.random()*10000,
-                            data: {
-                                tokens: Array(5).fill(0).map(() => this.e.token(i*Date.now())),
-                                state: Math.random() > 0.5 ? 'pending' : 'active',
-                                priority: Math.floor(Math.random()*10)
-                            }
-                        });
-                    });
-                    
-                    for (let i = 0; i < 200; i++) {
-                        const parent = this.trails[Math.floor(Math.random()*this.trails.length)];
-                        if (parent) {
-                            parent.data = parent.data || {};
-                            parent.data['child_' + i] = {
-                                trail: this.e.token(i*999),
-                                nested: Array(3).fill(0).map(() => this.e.token(i*Date.now()))
-                            };
-                        }
-                    }
-                }
-                
-                generateTraceLog() {
-                    const log = [];
-                    for (let i = 0; i < 100; i++) {
-                        log.push({
-                            op: this.e.token(i),
-                            time: performance.now() - Math.random()*500,
-                            result: Math.random() > 0.5,
-                            state: this.e.token(i*3*Date.now())
-                        });
-                    }
-                    return log;
-                }
-            }
+<script>
+const TEACHER_NAME = "مستر / اسماعيل عماد";
+const TEACHER_PHONE = "01122104596";
 
-            // ═══════════════════════════════════════════
-            // LAZY EXECUTION CONTROLLER
-            // ═══════════════════════════════════════════
-            class LazyController {
-                constructor() {
-                    this.loaded = new Set();
-                    this.deferred = new Map();
-                    this.activeChunks = 0;
-                    this.maxChunks = 3;
-                }
-                
-                defer(id, fn, priority = 0) {
-                    this.deferred.set(id, { fn, priority, executed: false });
-                }
-                
-                executeWhenIdle(id) {
-                    if (this.loaded.has(id)) return;
-                    if (this.activeChunks >= this.maxChunks) return;
-                    
-                    const task = this.deferred.get(id);
-                    if (!task || task.executed) return;
-                    
-                    this.activeChunks++;
-                    task.executed = true;
-                    
-                    Promise.resolve().then(() => {
-                        try { task.fn(); } catch(e) {}
-                        this.loaded.add(id);
-                        this.activeChunks--;
-                    });
-                }
-                
-                spreadOverTime(ids, interval = 150) {
-                    ids.forEach((id, i) => {
-                        setTimeout(() => this.executeWhenIdle(id), i * interval);
-                    });
-                }
-            }
+const LEVEL_LABEL = { easy: "سهل", medium: "متوسط", hard: "صعب" };
 
-            // ═══════════════════════════════════════════
-            // SELF-INVALIDATING LOGIC
-            // ═══════════════════════════════════════════
-            class SelfInvalidatingLogic {
-                constructor(e) {
-                    this.e = e;
-                    this.validChecks = new Map();
-                    this.invalidationTimers = new Map();
-                }
-                
-                createCheck(id, value) {
-                    const key = this.e.token(id);
-                    this.validChecks.set(key, {
-                        value,
-                        readCount: 0,
-                        maxReads: 1 + (id % 3),
-                        valid: true
-                    });
-                    
-                    const timeout = setTimeout(() => {
-                        if (this.validChecks.has(key)) {
-                            this.validChecks.get(key).valid = false;
-                        }
-                    }, 2000 + Math.random() * 3000);
-                    
-                    this.invalidationTimers.set(key, timeout);
-                    return key;
-                }
-                
-                read(key) {
-                    const check = this.validChecks.get(key);
-                    if (!check || !check.valid) return null;
-                    
-                    check.readCount++;
-                    if (check.readCount >= check.maxReads) {
-                        check.valid = false;
-                    }
-                    
-                    return check.value;
-                }
-            }
+const questions = [
+// -------------------- EASY (1-15) --------------------
+{level:"easy", q:"علم الكيمياء يهتم بدراسة:", options:["تركيب المواد وخواصها والتغيرات التي تطرأ عليها","حركة الكواكب والنجوم","الكائنات الحية فقط","الأحداث التاريخية"], correct:0, note:"علم الكيمياء يدرس تركيب المواد وخواصها والتفاعلات بينها والشروط اللازمة لذلك."},
+{level:"easy", q:"الكيمياء العضوية هي العلم الذي يهتم بدراسة مركبات عنصر:", options:["الأكسجين","الكربون","الصوديوم","الحديد"], correct:1, note:"الكيمياء العضوية مختصة بمركبات الكربون، أما باقي العناصر فتدخل في الكيمياء غير العضوية."},
+{level:"easy", q:"المادة تُعرَّف بأنها:", options:["كل ما له كتلة وحجم ويشغل حيزًا من الفراغ","كل جسم متحرك","كل مادة سائلة","كل ما له لون"], correct:0, note:"تعريف المادة: كل ما له كتلة وحجم يشغل حيزًا من الفراغ."},
+{level:"easy", q:"حالات المادة المذكورة في المذكرة هي:", options:["صلبة وسائلة فقط","صلبة، سائلة، غازية","صلبة، سائلة، غازية، بلازما","غازية وبلازما فقط"], correct:2, note:"حالات المادة الأربع: صلبة - سائلة - غازية - بلازما."},
+{level:"easy", q:"المخاليط هي:", options:["اتحاد كيميائي بين مادتين فأكثر","أكثر من مادة غير متحدة كيميائيًا مع بعضها","عنصر نقي واحد","مركب من نوع واحد من الذرات"], correct:1, note:"المخلوط = أكثر من مادة موجودة معًا دون اتحاد كيميائي بينها."},
+{level:"easy", q:"أصغر وحدة بنائية للمادة تشترك في التفاعلات الكيميائية هي:", options:["الجزيء","الذرة","الأيون","المجموعة الذرية"], correct:1, note:"الذرة هي أصغر وحدة بنائية للمادة تشترك في التفاعلات الكيميائية."},
+{level:"easy", q:"نواة الذرة موجبة الشحنة لأنها تحتوي على:", options:["إلكترونات فقط","بروتونات ونيوترونات","نيوترونات فقط","بروتونات فقط بدون نيوترونات"], correct:1, note:"تتكون النواة من بروتونات (موجبة) ونيوترونات (متعادلة)."},
+{level:"easy", q:"شحنة الإلكترون:", options:["موجبة","سالبة","متعادلة","متغيرة حسب العنصر"], correct:1, note:"الإلكترونات سالبة الشحنة وتدور في مستويات الطاقة حول النواة."},
+{level:"easy", q:"الذرة المفردة متعادلة كهربيًا لأن:", options:["عدد البروتونات = عدد النيوترونات","عدد البروتونات الموجبة = عدد الإلكترونات السالبة","لا يوجد بها أي شحنات","عدد الإلكترونات = عدد النيوترونات"], correct:1, note:"تتعادل الذرة كهربيًا لأن عدد البروتونات الموجبة يساوي عدد الإلكترونات السالبة."},
+{level:"easy", q:"العدد الذري (Z) يمثل:", options:["عدد النيوترونات داخل النواة","عدد البروتونات الموجبة داخل النواة","مجموع البروتونات والنيوترونات","عدد الإلكترونات في المستوى الأخير فقط"], correct:1, note:"العدد الذري Z = عدد البروتونات الموجودة داخل النواة."},
+{level:"easy", q:"العدد الكتلي (A) هو:", options:["عدد البروتونات فقط","عدد الإلكترونات فقط","مجموع عدد البروتونات والنيوترونات","عدد النيوترونات فقط"], correct:2, note:"العدد الكتلي = مجموع عدد البروتونات وعدد النيوترونات داخل نواة الذرة."},
+{level:"easy", q:"الجزيء هو:", options:["أصغر جزء من المادة يمكن أن يوجد منفردًا وتظهر فيه خواص المادة","نفس تعريف الذرة تمامًا","مجموعة من الأيونات السالبة فقط","نواة الذرة وما بداخلها"], correct:0, note:"الجزيء: أصغر جزء من المادة يوجد في حالة انفراد وتتضح فيه خواص المادة."},
+{level:"easy", q:"مثال على جزيء عنصر من الأمثلة الآتية:", options:["H2SO4","O2","NaCl","CO2"], correct:1, note:"جزيء العنصر يتكون من نوع واحد من الذرات المتماثلة مثل O2."},
+{level:"easy", q:"مثال على جزيء مركب من الأمثلة الآتية:", options:["O2","Fe","H2SO4","N2"], correct:2, note:"جزيء المركب يتكون من ذرات لعناصر مختلفة مثل H2SO4."},
+{level:"easy", q:"عدد العناصر ثنائية الذرة في الظروف العادية هو:", options:["5 عناصر","6 عناصر","7 عناصر","9 عناصر"], correct:2, note:"توجد 7 عناصر فقط ثنائية الذرة: H2, N2, O2, F2, Cl2, Br2, I2."},
 
-            // ═══════════════════════════════════════════
-            // OBSERVER-DEPENDENT EXECUTION
-            // ═══════════════════════════════════════════
-            class ObserverDependentExecution {
-                constructor(e) {
-                    this.e = e;
-                    this.observerProfile = this._detectObserver();
-                }
-                
-                _detectObserver() {
-                    const profile = {
-                        loadTime: performance.now(),
-                        isSlow: performance.now() > 1000,
-                        hasDevTools: window.outerWidth - window.innerWidth > 100,
-                        isHeadless: !('ontouchstart' in window) && 
-                                    navigator.webdriver === true,
-                        rapidResize: false,
-                        consoleOpen: false
-                    };
-                    
-                    let resizeCount = 0;
-                    window.addEventListener('resize', () => {
-                        resizeCount++;
-                        if (resizeCount > 5) profile.rapidResize = true;
-                        setTimeout(() => resizeCount = Math.max(0, resizeCount-1), 1000);
-                    });
-                    
-                    return profile;
-                }
-                
-                getBehavior() {
-                    if (this.observerProfile.isSlow || this.observerProfile.hasDevTools) {
-                        return 'analysis';
-                    }
-                    return 'normal';
-                }
-                
-                generateNoise() {
-                    const behavior = this.getBehavior();
-                    const count = behavior === 'analysis' ? 500 : 50;
-                    
-                    const noise = [];
-                    for (let i = 0; i < count; i++) {
-                        noise.push({
-                            id: this.e.token(i*Date.now()),
-                            type: behavior,
-                            fake: true
-                        });
-                    }
-                    return noise;
-                }
-            }
+// -------------------- MEDIUM (16-35) --------------------
+{level:"medium", q:"الفلزات هي عناصر يحتوي مستوى الطاقة الخارجي لها على:", options:["أقل من نصف السعة (1 أو 2 أو 3)","أكثر من نصف السعة (5 أو 6 أو 7)","نصف السعة بالضبط دائمًا","لا إلكترونات في المستوى الأخير"], correct:0, note:"الفلزات: مستوى الطاقة الخارجي يحتوي أقل من نصف السعة (1 أو 2 أو 3 إلكترونات)."},
+{level:"medium", q:"الفلزات تميل في تفاعلاتها إلى:", options:["اكتساب إلكترونات وتكوين أيون سالب","فقد إلكترونات التكافؤ وتكوين أيون موجب","عدم الدخول في أي تفاعل","فقد بروتونات من النواة"], correct:1, note:"الفلزات ذات نصف قطر كبير وتميل لفقد إلكترونات التكافؤ لتكوين أيون موجب (كاتيون)."},
+{level:"medium", q:"اللافلزات تتحول عادة أثناء التفاعل إلى:", options:["أيون موجب (كاتيون)","أيون سالب (أنيون)","ذرة متعادلة دائمًا فقط","لا تتأين إطلاقًا"], correct:1, note:"اللافلزات تميل لاكتساب إلكترونات وتتحول إلى أيون سالب يشبه أقرب غاز خامل."},
+{level:"medium", q:"من أمثلة أشباه الفلزات:", options:["الصوديوم Na","السيليكون Si","الأكسجين O","الهيليوم He"], correct:1, note:"أشباه الفلزات مثل: بورون، سيليكون، جرمانيوم، زرنيخ، أنتيمون."},
+{level:"medium", q:"الغازات الخاملة تشغل في الجدول الدوري الحديث:", options:["المجموعة الأولى (1A)","المجموعة الصفرية (18)","المجموعة السابعة (7A)","المجموعة الثانية (2A)"], correct:1, note:"الغازات الخاملة تشغل المجموعة الصفرية، وتسمى حديثًا المجموعة 18."},
+{level:"medium", q:"سبب عدم تكوّن الغازات الخاملة لمركبات في الظروف العادية:", options:["صغر حجم ذراتها جدًا","امتلاء جميع مستوياتها بالإلكترونات (استقرار إلكتروني)","كثافتها العالية جدًا","عدم احتوائها على نواة"], correct:1, note:"تتميز الغازات الخاملة بامتلاء جميع مستوياتها بالإلكترونات، لذلك نظامها الإلكتروني مستقر."},
+{level:"medium", q:"الأيون الموجب (الكاتيون) ينتج عن:", options:["اكتساب الذرة إلكترونًا أو أكثر","فقد الذرة إلكترونًا أو أكثر","فقد الذرة بروتونًا من نواتها","اكتساب الذرة نيوترونًا إضافيًا"], correct:1, note:"الأيون الموجب: ذرة عنصر فقدت إلكترونًا أو أكثر."},
+{level:"medium", q:"المعادلة X + e⁻ → X⁻ + طاقة تعبّر عن:", options:["عملية أكسدة وجهد تأين أول","عملية اختزال وميل إلكتروني أول وتفاعل طارد للحرارة","تفاعل ماص للحرارة فقط","عملية تفكك حراري"], correct:1, note:"اكتساب الذرة إلكترونًا يمثل عملية اختزال، والطاقة الناتجة تمثل الميل الإلكتروني الأول (طارد للحرارة)."},
+{level:"medium", q:"عدد أكسدة عنصر الصوديوم (Na) في جميع مركباته يكون دائمًا:", options:["+2","+1","-1","+3"], correct:1, note:"عناصر المجموعة (1A) مثل Na ,Li ,K عدد تأكسدها ثابت ويساوي +1."},
+{level:"medium", q:"عدد أكسدة الألومنيوم (Al) في مركباته يساوي دائمًا:", options:["+1","+2","+3","-3"], correct:2, note:"عناصر المجموعة (3A) مثل Al عدد تأكسدها الثابت +3."},
+{level:"medium", q:"المجموعة الذرية (OH) تُسمى:", options:["نيترات","هيدروكسيد","كبريتات","فوسفات"], correct:1, note:"OH⁻¹ هي مجموعة الهيدروكسيد."},
+{level:"medium", q:"الرمز والتكافؤ الصحيح لمجموعة الكبريتات هو:", options:["SO3⁻²","SO4⁻²","SO4⁻¹","S2O3⁻²"], correct:1, note:"الكبريتات رمزها SO4 وتكافؤها -2."},
+{level:"medium", q:"عدد تأكسد الأكسجين في معظم مركباته يساوي:", options:["+1","-2","-1","+2"], correct:1, note:"عدد تأكسد الأكسجين في معظم مركباته = -2 ما عدا حالات خاصة كالأكاسيد الفوقية."},
+{level:"medium", q:"عدد تأكسد الهيدروجين في معظم مركباته يساوي:", options:["-1","+1","صفر","+2"], correct:1, note:"عدد تأكسد الهيدروجين في معظم مركباته = +1 فيما عدا هيدريدات الفلزات."},
+{level:"medium", q:"عدد تأكسد أي ذرة داخل جزيء العنصر الحر (غير المتحد) يساوي:", options:["+1","-1","صفر","حسب نوع العنصر"], correct:2, note:"قاعدة أساسية: عدد تأكسد أي ذرة في جزيء العنصر الحر = صفر، مثل H2 و O3 و P4."},
+{level:"medium", q:"في هيدريدات الفلزات مثل NaH، يكون عدد تأكسد الهيدروجين:", options:["+1","-1","صفر","+2"], correct:1, note:"استثناء: في هيدريدات الفلزات (مثل NaH, LiH, CaH2) يكون عدد تأكسد الهيدروجين -1."},
+{level:"medium", q:"عنصر الفلور (F) في جميع مركباته له عدد تأكسد ثابت يساوي:", options:["+1","-1","صفر","+7"], correct:1, note:"الفلور أعلى العناصر سالبية كهربية، لذلك عدد تأكسده دائمًا -1."},
+{level:"medium", q:"الأكاسيد الحامضية هي بصفة عامة أكاسيد:", options:["الفلزات","اللافلزات","الغازات الخاملة فقط","أشباه الفلزات فقط"], correct:1, note:"أكاسيد اللافلزات مثل CO2, SO3, NO2 تذوب في الماء وتعطي أحماضًا أكسجينية."},
+{level:"medium", q:"من أمثلة الأكاسيد المترددة (التي تسلك سلوك حامضي وقاعدي):", options:["CaO","SO3","ZnO","Na2O"], correct:2, note:"الأكاسيد المترددة مثل SnO, Sb2O3, ZnO, Al2O3 تتفاعل أحيانًا كقاعدية وأحيانًا كحامضية."},
+{level:"medium", q:"الحمض الذي يُصنّف على أنه ثنائي القاعدية (يفقد بروتونين) هو:", options:["HCl","HNO3","H2SO4","CH3COOH"], correct:2, note:"H2SO4 يفقد جزيؤه بروتونًا واحدًا أو اثنين عند الذوبان في الماء، فهو ثنائي القاعدية."},
 
-            // ═══════════════════════════════════════════
-            // CRITICAL PATH ISOLATOR
-            // ═══════════════════════════════════════════
-            class CriticalPathIsolator {
-                constructor() {
-                    this.realPath = null;
-                    this.decoyPaths = [];
-                    this._isolate();
-                }
-                
-                _isolate() {
-                    const paths = [];
-                    
-                    for (let i = 0; i < 300; i++) {
-                        paths.push({
-                            id: i,
-                            steps: ['init','validate','process','build','redirect']
-                                .sort(() => Math.random() - 0.5),
-                            isReal: false
-                        });
-                    }
-                    
-                    const realIdx = Math.floor(Math.random() * 300);
-                    paths[realIdx].isReal = true;
-                    paths[realIdx].steps = ['build', 'redirect'];
-                    
-                    this.realPath = paths[realIdx];
-                    this.decoyPaths = paths.filter(p => !p.isReal);
-                }
-                
-                executeReal(callback) {
-                    if (this.realPath) callback(this.realPath);
-                }
-            }
+// -------------------- HARD (36-50) --------------------
+{level:"hard", q:"من أمثلة الأحماض الضعيفة (غير تامة التأين) في المذكرة:", options:["HCl","H2SO4","CH3COOH","HNO3"], correct:2, note:"CH3COOH من الأحماض الضعيفة غير تامة التأين في الماء، بعكس HCl و H2SO4 و HNO3 القوية."},
+{level:"hard", q:"بالنسبة لثبات الأحماض، فإن الحمض الأكثر ثباتًا من بين الآتي هو:", options:["H2CO3","HNO3","H2SO4","كل الأحماض متساوية في الثبات"], correct:2, note:"H2SO4 من الأحماض الثابتة، بينما H2CO3 غير ثابت وHNO3 متوسط الثبات."},
+{level:"hard", q:"القاعدة الضعيفة (غير تامة التأين) من بين الآتي هي:", options:["NaOH","KOH","NH4OH","Ba(OH)2"], correct:2, note:"NH4OH من القواعد الضعيفة، أما NaOH وKOH وBa(OH)2 فهي قواعد قوية تامة التأين."},
+{level:"hard", q:"الأملاح هي نواتج اتحاد:", options:["أيون موجب مع أيون موجب آخر","أيون موجب (كاتيون) مع أيون سالب (أنيون)","ذرتين متعادلتين من نفس العنصر","عنصرين فلزيين معًا فقط"], correct:1, note:"الملح ينتج من اتحاد أيون موجب (كاتيون) مع أيون سالب (أنيون)، وليست كل الأملاح قابلة للذوبان في الماء."},
+{level:"hard", q:"التفاعل Cl2 + 2KBr → 2KCl + Br2 يمثل مثالًا على:", options:["إحلال هالوجين محل هالوجين آخر","إحلال فلز محل فلز آخر في محاليله","تفاعل تعادل","تفكك حراري"], correct:0, note:"هذا التفاعل من تفاعلات الإحلال البسيط: إحلال هالوجين (الكلور) محل هالوجين آخر (البروم)."},
+{level:"hard", q:"تفاعل CaCO3 —(حرارة)→ CaO + CO2 يُصنَّف كـ:", options:["تفاعل اتحاد مباشر","تفاعل انحلال حراري (تفكك)","تفاعل إحلال بسيط","تفاعل احتراق"], correct:1, note:"تفكك مركب واحد لإنتاج مركبين أصغر بالتسخين هو تفاعل انحلال حراري (تفكك)."},
+{level:"hard", q:"تفاعل HCl + NaOH → NaCl + H2O يُعتبر تفاعل:", options:["ترسيب","إحلال مزدوج (تعادل) بين حمض وقلوي","أكسدة واختزال","احتراق"], correct:1, note:"اتحاد حمض مع قاعدة لإنتاج ملح وماء هو تفاعل تعادل، وهو أحد أنواع الإحلال المزدوج."},
+{level:"hard", q:"لا يحدث أكسدة أو اختزال في تفاعلات الإحلال المزدوج بسبب:", options:["عدم تغيّر أعداد التأكسد للعناصر خلال التفاعل","عدم وجود أكسجين في المتفاعلات","عدم تصاعد أي غاز","بطء سرعة هذا النوع من التفاعلات"], correct:0, note:"في الإحلال المزدوج تتبادل الأيونات فقط دون تغيّر في أعداد التأكسد، لذلك لا يوجد أكسدة أو اختزال."},
+{level:"hard", q:"في التفاعل: Fe + H2SO4(dil) → FeSO4 + H2 ، الحديد (Fe):", options:["تعرّض للاختزال وهو العامل المؤكسد","تعرّض للأكسدة (فقد إلكترونات) وهو العامل المختزل","لم يتغيّر عدد تأكسده إطلاقًا","اكتسب إلكترونات وأصبح شحنته أكبر سالبية"], correct:1, note:"عدد تأكسد الحديد زاد من صفر إلى +2، أي تعرّض لعملية أكسدة، والمادة التي تتأكسد تُعرف بالعامل المختزل."},
+{level:"hard", q:"طبقًا لمبدأ البناء التصاعدي، تمتلئ المستويات الفرعية بالإلكترونات:", options:["بدءًا من الأعلى طاقة ثم الأقل طاقة","بدءًا من الأقل طاقة ثم الأعلى طاقة تدريجيًا","بترتيب عشوائي حسب حجم الذرة","حسب عدد النيوترونات في النواة"], correct:1, note:"مبدأ البناء التصاعدي: تمتلئ مستويات الطاقة الفرعية الأقل طاقة أولًا، ثم الأعلى طاقة."},
+{level:"hard", q:"طبقًا لقاعدة هوند، توزيع الإلكترونات في أوربيتالات المستوى الفرعي الواحد يكون:", options:["في أزواج مباشرة منذ البداية","فرادى أولًا في كل الأوربيتالات، ثم يبدأ الازدواج","عشوائيًا بلا أي قاعدة محددة","في أزواج فقط بعد امتلاء نصف المستوى التالي"], correct:1, note:"قاعدة هوند: لا يحدث ازدواج لإلكترونين في مستوى فرعي معين إلا بعد أن تشغل أوربيتالاته فرادى أولًا."},
+{level:"hard", q:"أقصى عدد إلكترونات يمكن أن يستوعبها المستوى الفرعي (d) هو:", options:["2 إلكترون","6 إلكترونات","10 إلكترونات","14 إلكترون"], correct:2, note:"المستوى الفرعي d له 5 أوربيتالات، وكل أوربيتال يتسع لإلكترونين، أي 10 إلكترونات كحد أقصى."},
+{level:"hard", q:"عند توزيع الإلكترونات في المستويين السادس والسابع، يوضع إلكترونان في المستوى (S) ثم إلكترون واحد في المستوى:", options:["p", "d", "f", "لا يوجد ترتيب خاص لهما"], correct:1, note:"كما ورد في المذكرة: يوضع أولًا إلكترونان في S ثم إلكترون واحد في المستوى d، ثم يُستكمل ملء المستوى f."},
+{level:"hard", q:"عنصر الحديد Fe (عدده الذري 26)؛ عند التعبير عن توزيعه الإلكتروني بطريقة أقرب غاز خامل، يُكتب اعتمادًا على أقرب غاز خامل يسبقه وهو:", options:["الهيليوم He","النيون Ne","الأرجون Ar","الكريبتون Kr"], correct:2, note:"العدد الذري 26 يقع ضمن المدى (19:36) في جدول التوزيع، وأقرب غاز خامل يسبقه هو الأرجون Ar (18)."},
+{level:"hard", q:"عنصرا الكروم والنحاس يُعتبران استثناءً في التوزيع الإلكتروني لأن:", options:["لا يتبعان مبدأ البناء التصاعدي إطلاقًا في كل مستوياتهما","توزيعهما الإلكتروني يشذّ عن الترتيب المتوقع لتحقيق استقرار أكبر (امتلاء أو نصف امتلاء مستوى d)","ذرتاهما لا تحتويان على نواة","لا يحتويان على إلكترونات في المستوى الأخير"], correct:1, note:"كما نبّهت المذكرة: توجد عناصر تشذ في التوزيع الإلكتروني مثل الكروم والنحاس بسبب ميل الذرة لتحقيق استقرار أعلى."},
+];
 
-            // ═══════════════════════════════════════════
-            // SHADOW LOGIC
-            // ═══════════════════════════════════════════
-            class ShadowLogic {
-                constructor(e) {
-                    this.e = e;
-                    this.shadows = [];
-                    this._castShadows();
-                }
-                
-                _castShadows() {
-                    for (let i = 0; i < 200; i++) {
-                        this.shadows.push({
-                            id: this.e.token(i*111),
-                            op: ['validate','process','transform','check'][i%4],
-                            result: Math.random() > 0.5,
-                            weight: 0
-                        });
-                    }
-                }
-                
-                getState() {
-                    return this.shadows.map(s => ({
-                        ...s,
-                        timestamp: Date.now(),
-                        active: Math.random() > 0.3
-                    }));
-                }
-            }
+const TOTAL = questions.length;
+const answers = new Array(TOTAL).fill(null);
+let current = 0;
 
-            // ═══════════════════════════════════════════
-            // PASSIVE TIME OBFUSCATION
-            // ═══════════════════════════════════════════
-            class PassiveTimeObfuscation {
-                constructor() {
-                    this.jitterHistory = [];
-                }
-                
-                microJitter() {
-                    const jitter = Math.random() * 15 + 3;
-                    this.jitterHistory.push({ time: performance.now(), jitter });
-                    
-                    return new Promise(resolve => {
-                        setTimeout(resolve, jitter);
-                    });
-                }
-                
-                spreadExecution(fn, minDelay = 5, maxDelay = 20) {
-                    const delay = minDelay + Math.random() * (maxDelay - minDelay);
-                    setTimeout(fn, delay);
-                }
-            }
+const startScreen = document.getElementById('start-screen');
+const quizScreen = document.getElementById('quiz-screen');
+const resultScreen = document.getElementById('result-screen');
 
-            // ═══════════════════════════════════════════
-            // ANALYSIS POISONING
-            // ═══════════════════════════════════════════
-            class AnalysisPoisoning {
-                constructor(e) {
-                    this.e = e;
-                    this.poisons = [];
-                    this._brewPoisons();
-                }
-                
-                _brewPoisons() {
-                    for (let i = 0; i < 150; i++) {
-                        this.poisons.push({
-                            id: this.e.token(i*333),
-                            type: ['hash','encrypt','decrypt','sign','verify'][i%5],
-                            input: this.e.token(i*777),
-                            output: this.e.token(i*999),
-                        });
-                    }
-                }
-                
-                getFakeResults() {
-                    return this.poisons.map(p => ({
-                        ...p,
-                        computed: true,
-                        timestamp: Date.now() - Math.random()*5000
-                    }));
-                }
-            }
+const qText = document.getElementById('q-text');
+const optionsEl = document.getElementById('options');
+const qCurrent = document.getElementById('q-current');
+const levelTag = document.getElementById('level-tag');
+const progressFill = document.getElementById('progress-fill');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
 
-            // ═══════════════════════════════════════════
-            // EXECUTION SLICER
-            // ═══════════════════════════════════════════
-            class ExecutionSlicer {
-                constructor() {
-                    this.slices = [];
-                    this.executed = 0;
-                }
-                
-                slice(fn, priority = 'idle') {
-                    this.slices.push({ fn, priority, done: false });
-                    this._processNext();
-                }
-                
-                _processNext() {
-                    if (this.slices.length === 0) return;
-                    
-                    const slice = this.slices.shift();
-                    if (slice.done) return;
-                    
-                    if (slice.priority === 'idle' && 'requestIdleCallback' in window) {
-                        requestIdleCallback(() => {
-                            try { slice.fn(); } catch(e) {}
-                            slice.done = true;
-                            this.executed++;
-                        }, { timeout: 1000 });
-                    } else {
-                        Promise.resolve().then(() => {
-                            try { slice.fn(); } catch(e) {}
-                            slice.done = true;
-                            this.executed++;
-                        });
-                    }
-                }
-            }
+document.getElementById('start-btn').addEventListener('click', () => {
+  startScreen.classList.add('hidden');
+  quizScreen.classList.remove('hidden');
+  renderQuestion();
+});
 
-            // ═══════════════════════════════════════════
-            // CONTEXT-DEPENDENT LOGIC
-            // ═══════════════════════════════════════════
-            class ContextDependentLogic {
-                constructor(e) {
-                    this.e = e;
-                    this.context = this._analyzeContext();
-                }
-                
-                _analyzeContext() {
-                    return {
-                        screenSize: screen.width + 'x' + screen.height,
-                        pixelRatio: window.devicePixelRatio || 1,
-                        memory: navigator.deviceMemory || 'unknown',
-                        cores: navigator.hardwareConcurrency || 'unknown',
-                        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-                        language: navigator.language,
-                        platform: navigator.platform
-                    };
-                }
-                
-                getVariant() {
-                    const ctx = this.context;
-                    const variants = ['A', 'B', 'C', 'D'];
-                    const idx = ((ctx.memory||4) * 10 + ctx.screenSize.length) % variants.length;
-                    return variants[idx];
-                }
-            }
+function renderQuestion(){
+  const item = questions[current];
+  qCurrent.textContent = current + 1;
+  levelTag.textContent = LEVEL_LABEL[item.level];
+  levelTag.className = 'level-tag level-' + item.level;
+  progressFill.style.width = (((current) / TOTAL) * 100) + '%';
 
-            // ═══════════════════════════════════════════
-            // SECRET ASSEMBLER (only real logic)
-            // ═══════════════════════════════════════════
-            const SECRET = {
-                build() {
-                    try {
-                        const s = getComputedStyle(document.documentElement);
-                        const css = [0,1,2,3,4,5,6,7,8,9]
-                            .map(i => s.getPropertyValue('--k'+i).trim()).join('');
-                        const body = [0,1,2,3,4,5,6,7,8]
-                            .map(i => document.body.dataset['b'+i] || '').join('');
-                        const after = getComputedStyle(document.body, '::after')
-                            .getPropertyValue('content').replace(/["'\\]/g, '');
-                        return css + body + after || 'ismailemad.html';
-                    } catch(e) {
-                        return 'ismailemad.html';
-                    }
-                }
-            };
+  qText.textContent = item.q;
+  optionsEl.innerHTML = '';
+  const letters = ['أ','ب','ج','د'];
 
-            // ═══════════════════════════════════════════
-            // GUARDIAN (silent protection)
-            // ═══════════════════════════════════════════
-            const GUARD = {
-                start() {
-                    document.addEventListener('keydown', e => {
-                        if (e.keyCode===123 || 
-                            (e.ctrlKey&&e.shiftKey&&[73,74].includes(e.keyCode)) ||
-                            (e.ctrlKey&&e.keyCode===85)) {
-                            e.preventDefault();
-                        }
-                    }, true);
-                    
-                    document.addEventListener('contextmenu', e => e.preventDefault(), true);
-                    
-                    let sus = 0;
-                    setInterval(() => {
-                        const s = performance.now();
-                        try { debugger; } catch(e) {}
-                        sus = (performance.now()-s > 50) ? sus+1 : Math.max(0,sus-0.3);
-                        if (sus > 50) {
-                            document.documentElement.innerHTML = '';
-                            window.location.replace('about:blank');
-                        }
-                    }, 500);
-                }
-            };
+  item.options.forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (answers[current] === idx ? ' selected' : '');
+    div.innerHTML = '<span class="bullet">'+letters[idx]+'</span><span>'+opt+'</span>';
+    div.addEventListener('click', () => {
+      answers[current] = idx;
+      renderQuestion();
+    });
+    optionsEl.appendChild(div);
+  });
 
-            // ═══════════════════════════════════════════
-            // MAIN CONTROLLER
-            // ═══════════════════════════════════════════
-            const MAIN = {
-                url: null,
-                systems: {},
-                
-                init() {
-                    // IMMEDIATE: Check if desktop - Nuke it
-                    if (DETECT.isDefinitelyDesktop()) {
-                        document.documentElement.innerHTML = '';
-                        window.location.replace('about:blank');
-                        return;
-                    }
-                    
-                    // Start guardian
-                    GUARD.start();
-                    
-                    // Initialize obfuscation systems
-                    this.systems = {
-                        entropy: ENTROPY,
-                        falseTrails: new FalseTrailGenerator(ENTROPY),
-                        lazy: new LazyController(),
-                        invalidator: new SelfInvalidatingLogic(ENTROPY),
-                        observer: new ObserverDependentExecution(ENTROPY),
-                        isolator: new CriticalPathIsolator(),
-                        shadow: new ShadowLogic(ENTROPY),
-                        timeObf: new PassiveTimeObfuscation(),
-                        poison: new AnalysisPoisoning(ENTROPY),
-                        slicer: new ExecutionSlicer(),
-                        context: new ContextDependentLogic(ENTROPY)
-                    };
-                    
-                    // Generate noise
-                    this.systems.observer.generateNoise();
-                    this.systems.falseTrails.generateTraceLog();
-                    
-                    // Lazy load decoys
-                    for (let i = 0; i < 50; i++) {
-                        this.systems.lazy.defer(
-                            'decoy_' + i,
-                            () => {
-                                this.systems.poison.getFakeResults();
-                                this.systems.shadow.getState();
-                            },
-                            i % 3
-                        );
-                    }
-                    
-                    const decoyIds = Array(50).fill(0).map((_,i) => 'decoy_' + i);
-                    this.systems.lazy.spreadOverTime(decoyIds, 100);
-                    
-                    // Build URL
-                    this.url = SECRET.build();
-                    
-                    // Execute critical path
-                    this.systems.isolator.executeReal(() => {
-                        this._scheduleNavigation();
-                    });
-                    
-                    // Micro-jitter
-                    this.systems.timeObf.microJitter();
-                    
-                    // Slice remaining work
-                    this.systems.slicer.slice(() => {
-                        this.systems.shadow._castShadows();
-                    });
-                    
-                    this.systems.slicer.slice(() => {
-                        this.systems.invalidator.createCheck(999, 'final');
-                    });
-                    
-                    this.systems.slicer.slice(() => {
-                        this.systems.context.getVariant();
-                    });
-                },
-                
-                _scheduleNavigation() {
-                    const primaryDelay = ANIM_DURATION - (performance.now() - ANIM_START);
-                    
-                    setTimeout(() => {
-                        if (bar) bar.style.width = '100%';
-                        if (msgEl) msgEl.textContent = 'Ready...';
-                        
-                        setTimeout(() => {
-                            if (screen) screen.style.opacity = '0';
-                            setTimeout(() => {
-                                try { window.location.href = this.url; }
-                                catch(e) { window.location.replace(this.url); }
-                            }, 500);
-                        }, 200);
-                    }, Math.max(100, primaryDelay));
-                    
-                    // Backup navigations
-                    setTimeout(() => {
-                        if (window.location.href.indexOf('ismailemad') === -1) {
-                            window.location.replace(this.url);
-                        }
-                    }, ANIM_DURATION + 2000);
-                    
-                    setTimeout(() => {
-                        if (window.location.href.indexOf('ismailemad') === -1 &&
-                            window.location.href.indexOf('about:blank') === -1) {
-                            window.location.replace(this.url);
-                        }
-                    }, ANIM_DURATION + 4000);
-                }
-            };
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = answers[current] === null;
+  nextBtn.textContent = (current === TOTAL - 1) ? 'إنهاء الاختبار وإظهار النتيجة' : 'التالي';
+}
 
-            // ═══════════════════════════════════════════
-            // FAULT TOLERANCE
-            // ═══════════════════════════════════════════
-            window.onerror = () => {
-                setTimeout(() => window.location.replace('ismailemad.html'), 500);
-                return true;
-            };
-            
-            window.onunhandledrejection = () => {
-                setTimeout(() => window.location.replace('ismailemad.html'), 500);
-            };
+prevBtn.addEventListener('click', () => {
+  if(current > 0){ current--; renderQuestion(); }
+});
 
-            // ═══════════════════════════════════════════
-            // BOOTSTRAP
-            // ═══════════════════════════════════════════
-            function boot() {
-                MAIN.init();
-                
-                setTimeout(() => {
-                    if (msgEl && msgEl.textContent === 'Initializing...') {
-                        msgEl.textContent = 'Preparing...';
-                    }
-                }, 800);
-                
-                setTimeout(() => {
-                    if (msgEl) msgEl.textContent = 'Almost ready...';
-                }, 1600);
-            }
-            
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', boot);
-            } else {
-                boot();
-            }
-            
-            setTimeout(() => {
-                if (!MAIN.url) boot();
-            }, 500);
+nextBtn.addEventListener('click', () => {
+  if(answers[current] === null) return;
+  if(current === TOTAL - 1){
+    showResult();
+  } else {
+    current++;
+    renderQuestion();
+  }
+});
 
-        })();
-    </script>
+function showResult(){
+  quizScreen.classList.add('hidden');
+  resultScreen.classList.remove('hidden');
+
+  let correctCount = 0;
+  questions.forEach((item, i) => { if(answers[i] === item.correct) correctCount++; });
+  const wrongCount = TOTAL - correctCount;
+  const pct = Math.round((correctCount / TOTAL) * 100);
+
+  document.getElementById('score-fraction').textContent = correctCount + '/' + TOTAL;
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('score-ring').style.setProperty('--pct', pct);
+  document.getElementById('stat-correct').textContent = correctCount;
+  document.getElementById('stat-wrong').textContent = wrongCount;
+
+  let msg, sub;
+  if(pct >= 90){ msg = 'ممتاز! 🌟'; sub = 'إتقان رائع لأساسيات الكيمياء، استمر على هذا المستوى.'; }
+  else if(pct >= 75){ msg = 'جيد جدًا 👏'; sub = 'مستوى جيد جدًا، راجع الأسئلة الخاطئة في التصحيح بالأسفل.'; }
+  else if(pct >= 50){ msg = 'متوسط 🙂'; sub = 'تحتاج مذاكرة إضافية لبعض الأجزاء، راجع التصحيح بعناية.'; }
+  else { msg = 'يحتاج مذاكرة أكتر 📘'; sub = 'راجع المذكرة من البداية مرة أخرى ثم أعد المحاولة.'; }
+  document.getElementById('grade-msg').textContent = msg;
+  document.getElementById('grade-sub').textContent = sub;
+
+  buildReview();
+}
+
+function buildReview(){
+  const container = document.getElementById('review-list');
+  container.innerHTML = '';
+  const letters = ['أ','ب','ج','د'];
+
+  questions.forEach((item, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === item.correct;
+    const wrap = document.createElement('div');
+    wrap.className = 'review-item';
+
+    let html = '<div class="rq">' + (i+1) + '. ' + item.q + '</div>';
+
+    if(isCorrect){
+      html += '<div class="review-line correct"><span class="tagmini">✔</span><span>إجابتك: '+letters[userAns]+') '+item.options[userAns]+'</span></div>';
+    } else {
+      html += '<div class="review-line wrong"><span class="tagmini">✘</span><span>إجابتك: '+ (userAns===null? 'بدون إجابة' : letters[userAns]+') '+item.options[userAns]) +'</span></div>';
+      html += '<div class="review-line correct"><span class="tagmini">✔</span><span>الإجابة الصحيحة: '+letters[item.correct]+') '+item.options[item.correct]+'</span></div>';
+    }
+    html += '<div class="review-note">'+item.note+'</div>';
+    wrap.innerHTML = html;
+    container.appendChild(wrap);
+  });
+}
+
+document.getElementById('toggle-review-btn').addEventListener('click', function(){
+  const rev = document.getElementById('review-list');
+  rev.classList.toggle('open');
+  this.textContent = rev.classList.contains('open') ? 'إخفاء التصحيح التفصيلي' : 'عرض التصحيح التفصيلي';
+});
+
+document.getElementById('retry-btn').addEventListener('click', () => {
+  answers.fill(null);
+  current = 0;
+  document.getElementById('review-list').classList.remove('open');
+  document.getElementById('toggle-review-btn').textContent = 'عرض التصحيح التفصيلي';
+  resultScreen.classList.add('hidden');
+  quizScreen.classList.remove('hidden');
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
 </body>
 </html>
