@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0708">
+<title>أهم أسئلة  امتحان الشهر – مستر إسماعيل عماد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="appbar">
+    <div class="appbar-row">
+      <div class="title">
+        <h1>توقعات امتحان الشهر</h1>
+        <p>مستر إسماعيل عماد</p>
+      </div>
+      <div class="thermo-bulb" id="thermoBulb"><b id="thermoPct">٠٪</b></div>
+    </div>
+    <div class="thermo-tube" aria-hidden="true"><div class="thermo-fill" id="thermoFill"></div></div>
+    <p class="thermo-cap" id="thermoCap" hidden></p>
+  </header>
+
+  <main class="screens">
+    <!-- قائمة الأسئلة -->
+    <section class="view on" id="view-list">
+      <div class="tools">
+        <div class="topics" id="topics"></div>
+        <div class="tool-row">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="search" type="search" placeholder="دوّر على كلمة">
+          </label>
+          <select id="typeSel" class="pill"><option value="">النوع</option></select>
+        </div>
+        <div class="list-head"><span id="countLbl"></span><button id="revealAll" class="link" type="button">اظهر كل الإجابات</button></div>
+      </div>
+      <div id="list"></div>
+      <p class="empty" id="empty" hidden>مفيش أسئلة بالكلمة دي. جرّب كلمة تانية أو اختار «الكل».</p>
+    </section>
+
+    <!-- الكروت -->
+    <section class="view" id="view-cards">
+      <div class="card-bar">
+        <div class="seg" id="cardFilter">
+          <button class="on" data-f="all">كل الكروت</button>
+          <button data-f="review">محتاج أراجعها</button>
+        </div>
+        <button class="pill" id="shuffle">لخبط الترتيب</button>
+      </div>
+      <div class="deck-wrap">
+        <div class="deck" id="deck">
+          <div class="flip" id="flip" tabindex="0" aria-live="polite">
+            <div class="face front"><span class="face-tag" id="fTag"></span><div class="face-ctx" id="fCtx"></div><div class="face-q" id="fQ"></div><span class="hint">اضغط على الكارت عشان تشوف الإجابة</span></div>
+            <div class="face back"><span class="face-tag">الإجابة</span><div class="face-a" id="fA"></div></div>
+          </div>
+        </div>
+        <p class="deck-empty" id="deckEmpty" hidden>مفيش كروت محتاجة مراجعة. أي كارت تعلّم عليه «لسه» هيظهر هنا.</p>
+      </div>
+      <div class="deck-ctrl">
+        <button class="nav" id="prev" aria-label="السابق">›</button>
+        <div class="judge">
+          <button class="no" id="markNo">لسه</button>
+          <button class="yes" id="markYes">حافظها</button>
+        </div>
+        <button class="nav" id="next" aria-label="التالي">‹</button>
+      </div>
+      <p class="deck-count" id="deckCount"></p>
+    </section>
+
+    <!-- الاختبار -->
+    <section class="view" id="view-quiz">
+      <div class="quiz" id="quiz"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist">
+    <button class="mode on" data-mode="list" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+      <span>الأسئلة</span>
+    </button>
+    <button class="mode" data-mode="cards" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>
+      <span>الكروت</span>
+    </button>
+    <button class="mode" data-mode="quiz" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+      <span>اختبر نفسك</span>
+    </button>
+  </nav>
+</div>
+
+<script src="data.js"></script>
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
